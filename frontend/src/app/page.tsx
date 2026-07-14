@@ -5,13 +5,14 @@ import {
   MessageSquare, FileText, BarChart3, Upload, Trash2, 
   Send, Bot, ChevronRight, ShieldCheck, Database, Cpu, 
   Clock, Coins, User as UserIcon, AlertCircle, RefreshCw,
-  LogOut, Settings
+  LogOut, Settings, CheckCircle2, Loader2, Sparkles, Terminal,
+  Plus, Copy, Search, HelpCircle, HardDrive, ArrowUpRight
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const MOCK_CONVERSATIONS = [
-  { id: '1', title: 'Q3 Financial Margins', created_at: '2026-07-14T12:00:00Z', updated_at: '2026-07-14T12:00:00Z' },
-  { id: '2', title: 'Database SQL Querying Helper', created_at: '2026-07-13T10:30:00Z', updated_at: '2026-07-13T10:30:00Z' },
+  { id: '1', title: 'Q3 Financial Margins Analysis', created_at: '2026-07-14T12:00:00Z', updated_at: '2026-07-14T12:00:00Z' },
+  { id: '2', title: 'Metadata Schema SQL Helper', created_at: '2026-07-13T10:30:00Z', updated_at: '2026-07-13T10:30:00Z' },
   { id: '3', title: 'Engineering Onboarding FAQ', created_at: '2026-07-12T15:45:00Z', updated_at: '2026-07-12T15:45:00Z' },
 ];
 
@@ -48,7 +49,7 @@ const MOCK_DOCUMENTS = [
 ];
 
 const MOCK_AUDIT_LOGS = [
-  { id: 'a1', action: 'USER_LOGIN', resource: 'auth/login', details: 'Successful JWT authentication for user jdoe@enterprise.com', created_at: '2026-07-14T15:10:00Z', user_name: 'Jane Doe' },
+  { id: 'a1', action: 'USER_LOGIN', resource: 'auth/login', details: 'Successful JWT authentication for jdoe@enterprise.com', created_at: '2026-07-14T15:10:00Z', user_name: 'Jane Doe' },
   { id: 'a2', action: 'SUBMIT_CHAT_QUERY', resource: 'conv_1', details: 'Query: Q3 financial margins variance logic', created_at: '2026-07-14T12:00:00Z', user_name: 'Jane Doe' },
   { id: 'a3', action: 'DOCUMENT_UPLOAD', resource: 'doc-4', details: 'File: Ad_Campaign_Visuals.png (4.0MB)', created_at: '2026-07-14T15:00:00Z', user_name: 'Jane Doe' },
   { id: 'a4', action: 'DATABASE_QUERY', resource: 'sql_agent', details: 'Executed select count user analytics', created_at: '2026-07-13T10:30:00Z', user_name: 'Richard Roe' }
@@ -168,420 +169,502 @@ export default function Dashboard() {
     }, 400);
   };
 
-  const handleDeleteDocument = (id: string) => {
-    setDocuments(documents.filter(d => d.id !== id));
-  };
-
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0a0d18] text-slate-100 relative">
-      {}
-      <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] gradient-glow rounded-full pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] gradient-glow rounded-full pointer-events-none" />
+    <div className="flex h-screen w-screen bg-[#030712] text-slate-100 overflow-hidden font-sans relative">
+      {/* Neo-Glow Background Blurs */}
+      <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-[30%] left-[20%] w-[400px] h-[400px] bg-pink-500/5 rounded-full blur-[120px] pointer-events-none" />
 
-      {}
-      <div className="w-80 h-full glass-panel border-r border-slate-800 flex flex-col z-10">
-        <div className="p-6 border-b border-slate-800 flex items-center space-x-3">
-          <div className="p-2.5 bg-purple-600/30 border border-purple-500/40 rounded-xl">
-            <Bot className="w-6 h-6 text-purple-400" />
+      {/* Cybernetic Glass Sidebar */}
+      <aside className="w-80 h-full bg-[#080b16]/75 backdrop-blur-xl border-r border-white/5 flex flex-col z-20 shadow-[8px_0_32px_rgba(0,0,0,0.5)]">
+        {/* Brand Section */}
+        <div className="p-6 border-b border-white/5 flex items-center space-x-3.5 relative overflow-hidden group">
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="p-3 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+            <Sparkles className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-md font-bold tracking-wide">Enterprise AI</h1>
-            <span className="text-xs text-purple-400 font-semibold tracking-wider uppercase">Knowledge Engine</span>
+            <h1 className="text-sm font-bold tracking-wider uppercase text-white bg-clip-text">Enterprise AI</h1>
+            <span className="text-[10px] text-purple-400 font-bold tracking-widest uppercase block mt-0.5">Knowledge Engine</span>
           </div>
         </div>
 
-        {}
-        <div className="px-4 py-6 space-y-1">
+        {/* Sidebar Nav */}
+        <nav className="p-4 space-y-1.5">
           <button 
             onClick={() => setActiveView('chat')}
-            className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${activeView === 'chat' ? 'bg-purple-600/25 border border-purple-500/30 text-white' : 'text-slate-400 hover:bg-slate-800/40 hover:text-white'}`}
+            className={`w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl transition-all duration-300 relative group overflow-hidden ${
+              activeView === 'chat' 
+                ? 'bg-gradient-to-r from-purple-500/10 to-indigo-500/10 border border-purple-500/20 text-purple-300' 
+                : 'text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent'
+            }`}
           >
-            <MessageSquare className="w-5 h-5" />
-            <span className="font-medium text-sm">Agent Workspace</span>
+            <MessageSquare className="w-4 h-4 shrink-0" />
+            <span className="text-xs font-semibold tracking-wide">Agent Workspace</span>
+            {activeView === 'chat' && (
+              <span className="absolute right-3 w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_8px_#a855f7]" />
+            )}
           </button>
+          
           <button 
             onClick={() => setActiveView('documents')}
-            className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${activeView === 'documents' ? 'bg-purple-600/25 border border-purple-500/30 text-white' : 'text-slate-400 hover:bg-slate-800/40 hover:text-white'}`}
+            className={`w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl transition-all duration-300 relative group overflow-hidden ${
+              activeView === 'documents' 
+                ? 'bg-gradient-to-r from-purple-500/10 to-indigo-500/10 border border-purple-500/20 text-purple-300' 
+                : 'text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent'
+            }`}
           >
-            <FileText className="w-5 h-5" />
-            <span className="font-medium text-sm">Knowledge Hub</span>
+            <FileText className="w-4 h-4 shrink-0" />
+            <span className="text-xs font-semibold tracking-wide">Knowledge Hub</span>
+            {activeView === 'documents' && (
+              <span className="absolute right-3 w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_8px_#a855f7]" />
+            )}
           </button>
+
           <button 
             onClick={() => setActiveView('admin')}
-            className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${activeView === 'admin' ? 'bg-purple-600/25 border border-purple-500/30 text-white' : 'text-slate-400 hover:bg-slate-800/40 hover:text-white'}`}
+            className={`w-full flex items-center space-x-3.5 px-4 py-3 rounded-xl transition-all duration-300 relative group overflow-hidden ${
+              activeView === 'admin' 
+                ? 'bg-gradient-to-r from-purple-500/10 to-indigo-500/10 border border-purple-500/20 text-purple-300' 
+                : 'text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent'
+            }`}
           >
-            <BarChart3 className="w-5 h-5" />
-            <span className="font-medium text-sm">Admin Control</span>
+            <BarChart3 className="w-4 h-4 shrink-0" />
+            <span className="text-xs font-semibold tracking-wide">Admin Control</span>
+            {activeView === 'admin' && (
+              <span className="absolute right-3 w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_8px_#a855f7]" />
+            )}
           </button>
-        </div>
+        </nav>
 
-        {}
+        {/* Chat Thread Panel (Internal Nested Box) */}
         {activeView === 'chat' && (
-          <div className="flex-1 flex flex-col min-h-0 border-t border-slate-800">
+          <div className="flex-1 flex flex-col min-h-0 border-t border-white/5 mt-2 bg-black/20">
             <div className="p-4 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Chat Threads</span>
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Active Sessions</span>
               <button 
                 onClick={handleCreateChat}
-                className="text-xs px-2 py-1 bg-purple-600/20 hover:bg-purple-600/40 border border-purple-500/30 rounded-lg text-purple-300 font-semibold"
+                className="flex items-center space-x-1 px-2.5 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/20 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all duration-300 hover:scale-[1.02]"
               >
-                + New
+                <Plus className="w-3 h-3" />
+                <span>New Chat</span>
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-2 space-y-1">
+            <div className="flex-1 overflow-y-auto px-3 pb-3 space-y-1 scrollbar-thin">
               {conversations.map(conv => (
                 <button
                   key={conv.id}
                   onClick={() => setActiveConvId(conv.id)}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition-all flex items-center space-x-2.5 ${activeConvId === conv.id ? 'bg-slate-800/60 text-purple-300 border-l-2 border-purple-500' : 'text-slate-400 hover:bg-slate-800/30 hover:text-slate-200'}`}
+                  className={`w-full text-left px-3.5 py-3 rounded-xl text-xs transition-all duration-300 flex items-center justify-between border ${
+                    activeConvId === conv.id 
+                      ? 'bg-white/5 border-purple-500/30 text-purple-200 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]' 
+                      : 'border-transparent text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                  }`}
                 >
-                  <MessageSquare className="w-4 h-4 opacity-75 shrink-0" />
-                  <span className="truncate">{conv.title}</span>
+                  <div className="flex items-center space-x-3 min-w-0">
+                    <MessageSquare className="w-3.5 h-3.5 text-purple-400/70 shrink-0" />
+                    <span className="truncate">{conv.title}</span>
+                  </div>
+                  <ChevronRight className={`w-3.5 h-3.5 transition-transform duration-300 ${activeConvId === conv.id ? 'translate-x-0.5 opacity-100' : 'opacity-0'}`} />
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        <div className="p-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
-          <div className="flex items-center space-x-2">
-            <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse" />
-            <span className="font-medium">Active Session</span>
-          </div>
-          <span>v1.0.0</span>
-        </div>
-      </div>
-
-      {}
-      <div className="flex-1 h-full flex flex-col z-10 min-w-0">
-        
-        {}
-        <header className="h-20 border-b border-slate-800 glass-panel flex items-center justify-between px-8">
-          <div className="flex items-center space-x-2">
-            <span className="text-sm text-slate-500 font-medium">Enterprise Workspace</span>
-            <ChevronRight className="w-4 h-4 text-slate-600" />
-            <span className="text-sm font-semibold capitalize text-purple-300 tracking-wide">{activeView} Workspace</span>
-          </div>
-          <div className="flex items-center space-x-4">
-            <div className="p-1 bg-slate-800 rounded-full px-3 py-1 text-xs border border-slate-700/60 flex items-center space-x-1.5 text-slate-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-              <span className="font-semibold text-slate-300">Staff Engineer</span>
+        {/* User Card */}
+        <div className="p-4 border-t border-white/5 bg-black/10 flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="relative">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold text-xs text-white">JD</div>
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-900 rounded-full" />
             </div>
-            <button className="p-2 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 rounded-lg text-slate-400 hover:text-slate-100 transition-colors">
-              <LogOut className="w-4.5 h-4.5" />
+            <div>
+              <span className="text-xs font-bold text-slate-200 block leading-none">Jane Doe</span>
+              <span className="text-[9px] font-semibold text-purple-400 block tracking-wider mt-1 uppercase">Staff Architect</span>
+            </div>
+          </div>
+          <button className="p-2 text-slate-500 hover:text-slate-200 hover:bg-white/5 rounded-xl transition-all duration-300">
+            <LogOut className="w-4 h-4" />
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Panel */}
+      <div className="flex-1 h-full flex flex-col z-10 min-w-0 bg-slate-950/40 relative">
+        {/* Top Header */}
+        <header className="h-20 border-b border-white/5 bg-slate-950/20 backdrop-blur-md flex items-center justify-between px-8 z-10">
+          <div className="flex items-center space-x-3 text-xs">
+            <span className="text-slate-500 font-semibold uppercase tracking-wider">Console</span>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-700" />
+            <span className="text-purple-300 font-bold uppercase tracking-widest">{activeView} Workspace</span>
+          </div>
+
+          <div className="flex items-center space-x-4">
+            <div className="px-3.5 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center space-x-2 text-[10px] text-emerald-400 font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(16,185,129,0.1)]">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Security Verified</span>
+            </div>
+            <button className="p-2.5 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 rounded-xl text-slate-400 hover:text-slate-100 transition-all duration-300">
+              <Settings className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        {}
+        {/* View Layout Container */}
         <main className="flex-1 overflow-hidden relative">
-          
-          {}
-          {activeView === 'chat' && (
-            <div className="h-full flex w-full">
-              {}
-              <div className="flex-1 flex flex-col h-full bg-slate-950/20">
-                
-                {}
-                <div className="flex-1 overflow-y-auto p-8 space-y-6">
-                  {messages.length === 0 ? (
-                    <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
-                      <div className="p-4 bg-purple-600/10 border border-purple-500/20 rounded-full text-purple-400">
-                        <Bot className="w-10 h-10" />
-                      </div>
-                      <div className="max-w-md">
-                        <h2 className="text-lg font-bold">Ask the Enterprise multi-agent engine</h2>
-                        <p className="text-sm text-slate-500 mt-2">
-                          Ask queries containing keywords like **calculate profit variance** to run Python sandbox, or **query database** for Postgres analytics, or search your PDF files.
+          <AnimatePresence mode="wait">
+            
+            {/* View: Chat Area */}
+            {activeView === 'chat' && (
+              <motion.div 
+                key="chat-view"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }}
+                className="h-full flex w-full"
+              >
+                <div className="flex-1 flex flex-col h-full relative">
+                  
+                  {/* Messages Area */}
+                  <div className="flex-1 overflow-y-auto p-8 space-y-6 scrollbar-thin">
+                    {messages.length === 0 ? (
+                      <div className="h-full flex flex-col items-center justify-center text-center p-6">
+                        <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-[0_8px_30px_rgba(139,92,246,0.3)] mb-6 animate-pulse">
+                          <Bot className="w-8 h-8 text-white" />
+                        </div>
+                        <h2 className="text-xl font-extrabold text-white tracking-wide">Enterprise Assistant Agent</h2>
+                        <p className="text-xs text-slate-400 max-w-sm mt-3 leading-relaxed">
+                          Submit a prompt to run multi-agent workflows. Use keyword formulas:
                         </p>
+                        <div className="grid grid-cols-2 gap-3 mt-6 max-w-lg">
+                          <div className="p-3.5 bg-white/5 border border-white/5 rounded-xl text-left text-xs hover:border-purple-500/20 transition-all duration-300 cursor-pointer">
+                            <span className="font-bold text-purple-400 block mb-1">📐 Variance Analytics</span>
+                            <span className="text-[10px] text-slate-500">Triggers python execution sandbox to calculate numbers.</span>
+                          </div>
+                          <div className="p-3.5 bg-white/5 border border-white/5 rounded-xl text-left text-xs hover:border-purple-500/20 transition-all duration-300 cursor-pointer">
+                            <span className="font-bold text-purple-400 block mb-1">🗄️ Metadata Database</span>
+                            <span className="text-[10px] text-slate-500">Instructs SQL subagent to execute read-only queries.</span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  ) : (
-                    messages.map((msg, i) => (
-                      <div 
-                        key={msg.id || i}
-                        className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-                      >
-                        <div className={`max-w-2xl rounded-2xl p-5 border ${msg.sender === 'user' ? 'bg-purple-600/20 border-purple-500/40 text-slate-100 rounded-tr-none' : 'bg-slate-900/60 border-slate-800 text-slate-200 rounded-tl-none'} shadow-lg`}>
-                          <div className="flex items-center justify-between mb-3 text-xs text-slate-500">
-                            <span className="font-semibold flex items-center space-x-1">
-                              {msg.sender === 'user' ? <UserIcon className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5 text-purple-400" />}
-                              <span>{msg.sender === 'user' ? 'You' : 'Assistant Coordinator'}</span>
-                            </span>
-                            {msg.latency_ms && (
-                              <span className="flex items-center space-x-1 text-slate-600 font-medium">
-                                <Clock className="w-3 h-3" />
-                                <span>{msg.latency_ms}ms</span>
+                    ) : (
+                      messages.map((msg, i) => (
+                        <div 
+                          key={msg.id || i}
+                          className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                        >
+                          <div className={`max-w-2xl rounded-2xl p-6 border transition-all duration-300 ${
+                            msg.sender === 'user' 
+                              ? 'bg-gradient-to-br from-purple-600/20 to-indigo-600/20 border-purple-500/30 text-slate-100 rounded-tr-none shadow-[0_8px_32px_rgba(139,92,246,0.05)]' 
+                              : 'bg-[#0f1324]/80 backdrop-blur-md border-white/5 text-slate-200 rounded-tl-none shadow-[0_8px_32px_rgba(0,0,0,0.3)]'
+                          }`}>
+                            <div className="flex items-center justify-between mb-3.5 text-[10px] text-slate-500">
+                              <span className="font-bold tracking-wider uppercase flex items-center space-x-2">
+                                {msg.sender === 'user' ? (
+                                  <>
+                                    <UserIcon className="w-3.5 h-3.5 text-purple-400" />
+                                    <span>Employee User</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Bot className="w-3.5 h-3.5 text-purple-400" />
+                                    <span className="text-purple-400">Coordinator Agent</span>
+                                  </>
+                                )}
                               </span>
+                              {msg.latency_ms && (
+                                <span className="flex items-center space-x-1.5 text-slate-500 font-semibold bg-white/5 px-2 py-0.5 rounded-full">
+                                  <Clock className="w-3 h-3 text-purple-400" />
+                                  <span>{msg.latency_ms}ms</span>
+                                </span>
+                              )}
+                            </div>
+                            
+                            <div className="prose prose-invert text-xs leading-relaxed space-y-2 whitespace-pre-wrap font-medium">
+                              {msg.content}
+                            </div>
+
+                            {msg.citations && msg.citations.length > 0 && (
+                              <div className="mt-4 pt-3.5 border-t border-white/5">
+                                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block mb-2.5">Context Citations:</span>
+                                <div className="flex flex-wrap gap-2">
+                                  {msg.citations.map((cit: any) => (
+                                    <button
+                                      key={cit.source_index}
+                                      onClick={() => setSelectedCitation(cit)}
+                                      className="text-[10px] px-3 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 rounded-lg text-purple-300 font-semibold transition-all duration-300 hover:scale-[1.02]"
+                                    >
+                                      [{cit.source_index}] {cit.document_id}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
                             )}
                           </div>
-                          
-                          {}
-                          <div className="prose prose-invert text-sm leading-relaxed space-y-2 whitespace-pre-wrap">
-                            {msg.content}
-                          </div>
-
-                          {}
-                          {msg.citations && msg.citations.length > 0 && (
-                            <div className="mt-4 pt-3 border-t border-slate-800/80">
-                              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">Sources Referenced:</span>
-                              <div className="flex flex-wrap gap-2">
-                                {msg.citations.map((cit: any) => (
-                                  <button
-                                    key={cit.source_index}
-                                    onClick={() => setSelectedCitation(cit)}
-                                    className="text-xs px-2.5 py-1 bg-slate-800 hover:bg-purple-600/30 border border-slate-700 hover:border-purple-500/50 rounded-lg text-purple-400 font-medium transition-all"
-                                  >
-                                    [{cit.source_index}] {cit.document_id}
-                                  </button>
-                                ))}
-                              </div>
-                            </div>
-                          )}
+                        </div>
+                      ))
+                    )}
+                    {isSending && (
+                      <div className="flex justify-start">
+                        <div className="bg-[#0f1324]/50 border border-white/5 rounded-2xl p-6 shadow-xl flex items-center space-x-3.5">
+                          <Loader2 className="w-4 h-4 text-purple-400 animate-spin" />
+                          <span className="text-xs text-slate-400 font-semibold tracking-wide">Planner generating execution steps...</span>
                         </div>
                       </div>
-                    ))
-                  )}
-                  {isSending && (
-                    <div className="flex justify-start">
-                      <div className="bg-slate-900/40 border border-slate-800 rounded-2xl p-5 shadow-lg flex items-center space-x-3">
-                        <RefreshCw className="w-4 h-4 text-purple-400 animate-spin" />
-                        <span className="text-sm text-slate-400">Coordinating multi-agent reasoning loop...</span>
+                    )}
+                    <div ref={messagesEndRef} />
+                  </div>
+
+                  {/* Input Box */}
+                  <div className="p-6 border-t border-white/5 bg-[#070912]/80 backdrop-blur-lg">
+                    <form onSubmit={handleSendQuery} className="flex items-center space-x-3 max-w-5xl mx-auto">
+                      <div className="relative flex-1">
+                        <input 
+                          type="text" 
+                          value={queryText}
+                          onChange={(e) => setQueryText(e.target.value)}
+                          placeholder="Ask knowledge base, run analytics, run SQL queries..."
+                          className="w-full bg-[#0d1021]/80 border border-white/5 focus:border-purple-500/30 rounded-2xl px-6 py-4.5 text-xs focus:outline-none focus:ring-1 focus:ring-purple-500/20 placeholder-slate-600 transition-all duration-300 text-slate-100 shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)]"
+                        />
+                        <Sparkles className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-purple-500/50 pointer-events-none" />
                       </div>
-                    </div>
-                  )}
-                  <div ref={messagesEndRef} />
+                      <button 
+                        type="submit"
+                        disabled={isSending || !queryText.trim()}
+                        className="p-4.5 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 rounded-2xl border border-purple-400/20 text-white transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:scale-[1.02] shadow-[0_4px_20px_rgba(139,92,246,0.2)]"
+                      >
+                        <Send className="w-4.5 h-4.5" />
+                      </button>
+                    </form>
+                  </div>
                 </div>
 
-                {}
-                <div className="p-6 border-t border-slate-800 glass-panel">
-                  <form onSubmit={handleSendQuery} className="flex items-center space-x-3 relative">
-                    <input 
-                      type="text" 
-                      value={queryText}
-                      onChange={(e) => setQueryText(e.target.value)}
-                      placeholder="Ask documents, calculate variances, generate code..."
-                      className="flex-1 bg-slate-900/80 border border-slate-800 focus:border-purple-500/50 rounded-xl px-5 py-4 text-sm focus:outline-none focus:ring-1 focus:ring-purple-500/40 placeholder-slate-600 transition-all text-slate-100"
-                    />
-                    <button 
-                      type="submit"
-                      disabled={isSending}
-                      className="p-4 bg-purple-600 hover:bg-purple-500 rounded-xl border border-purple-500/40 text-white transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                {/* Source Citation Panel */}
+                <AnimatePresence>
+                  {selectedCitation && (
+                    <motion.div 
+                      initial={{ x: 320, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      exit={{ x: 320, opacity: 0 }}
+                      className="w-96 border-l border-white/5 bg-[#080b16]/95 backdrop-blur-xl h-full p-6 flex flex-col z-20 shrink-0 shadow-2xl"
                     >
-                      <Send className="w-5 h-5" />
-                    </button>
-                  </form>
-                </div>
-              </div>
-
-              {}
-              <AnimatePresence>
-                {selectedCitation && (
-                  <motion.div 
-                    initial={{ x: 300, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    exit={{ x: 300, opacity: 0 }}
-                    className="w-96 border-l border-slate-800 bg-[#0d101e] h-full p-6 flex flex-col z-20 shrink-0 overflow-y-auto"
-                  >
-                    <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
-                      <h3 className="font-bold text-sm text-purple-300">Document Chunk Details</h3>
-                      <button 
-                        onClick={() => setSelectedCitation(null)}
-                        className="text-xs text-slate-500 hover:text-slate-200"
-                      >
-                        Close
-                      </button>
-                    </div>
-
-                    <div className="space-y-4">
-                      <div>
-                        <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Document Reference ID</span>
-                        <span className="text-sm font-mono text-slate-300">{selectedCitation.document_id}</span>
+                      <div className="flex items-center justify-between pb-4 border-b border-white/5 mb-6">
+                        <h3 className="font-bold text-xs text-purple-300 tracking-wider uppercase">Source Fragment</h3>
+                        <button 
+                          onClick={() => setSelectedCitation(null)}
+                          className="text-[10px] font-bold text-slate-500 hover:text-slate-300 uppercase tracking-widest"
+                        >
+                          Close
+                        </button>
                       </div>
-                      <div>
-                        <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Chunk Location</span>
-                        <span className="text-sm text-slate-300">Index {selectedCitation.chunk_index}</span>
-                      </div>
-                      <div className="pt-4 border-t border-slate-800/80">
-                        <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">Chunk Text Fragment</span>
-                        <div className="text-xs p-3.5 bg-slate-900 border border-slate-800 rounded-lg text-slate-400 font-mono leading-relaxed max-h-96 overflow-y-auto">
-                          {selectedCitation.content}
+
+                      <div className="space-y-5">
+                        <div className="space-y-1.5">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Document Reference ID</span>
+                          <span className="text-xs font-mono text-slate-300 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5 block truncate">{selectedCitation.document_id}</span>
                         </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          )}
-
-          {}
-          {activeView === 'documents' && (
-            <div className="p-8 h-full overflow-y-auto space-y-8">
-              
-              {}
-              <div 
-                onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files[0]) handleUploadFile(e.dataTransfer.files[0]); }}
-                className={`p-10 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center text-center transition-all ${isDragging ? 'border-purple-500 bg-purple-500/10' : 'border-slate-800 bg-slate-900/20 hover:border-slate-700'}`}
-              >
-                <div className="p-4 bg-purple-600/10 rounded-full text-purple-400 mb-4">
-                  <Upload className="w-8 h-8" />
-                </div>
-                <h3 className="font-bold">Upload enterprise files</h3>
-                <p className="text-xs text-slate-500 max-w-sm mt-2">
-                  Supports PDF, DOCX, XLSX, PPTX, CSV, PNG, JPG. Files are parsed, semantically chunked, and embedded into Qdrant collection automatically.
-                </p>
-                <label className="mt-4 px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-xs font-bold border border-purple-500/40 cursor-pointer text-white">
-                  Browse Files
-                  <input 
-                    type="file" 
-                    className="hidden" 
-                    onChange={(e) => { if (e.target.files?.[0]) handleUploadFile(e.target.files[0]); }} 
-                  />
-                </label>
-
-                {uploadProgress !== null && (
-                  <div className="w-64 mt-6 space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-400 font-semibold">Indexing document...</span>
-                      <span className="text-purple-400 font-bold">{uploadProgress}%</span>
-                    </div>
-                    <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
-                      <div className="bg-purple-500 h-1.5 transition-all duration-300" style={{ width: `${uploadProgress}%` }} />
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {}
-              <div className="space-y-4">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Indexed Materials</span>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {documents.map(doc => (
-                    <div key={doc.id} className="p-5 glass-card rounded-2xl flex items-center justify-between">
-                      <div className="flex items-center space-x-4 min-w-0">
-                        <div className="p-3 bg-slate-800/80 border border-slate-700/60 rounded-xl text-slate-300 shrink-0">
-                          <FileText className="w-6 h-6" />
+                        <div className="space-y-1.5">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Chunk Index</span>
+                          <span className="text-xs text-slate-300 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/5 block">Chunk {selectedCitation.chunk_index}</span>
                         </div>
-                        <div className="min-w-0">
-                          <h4 className="text-sm font-bold truncate text-slate-200">{doc.title}</h4>
-                          <div className="flex items-center space-x-2 text-xs text-slate-500 mt-1">
-                            <span>{roundMb(doc.file_size)} MB</span>
-                            <span>•</span>
-                            <span className={`capitalize font-semibold ${doc.status === 'completed' ? 'text-emerald-500' : 'text-amber-500 animate-pulse'}`}>
-                              {doc.status}
-                            </span>
+                        <div className="pt-4 border-t border-white/5 space-y-2.5">
+                          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Extracted Context</span>
+                          <div className="text-xs p-4 bg-[#05060d] border border-white/5 rounded-2xl text-slate-400 font-mono leading-relaxed max-h-[420px] overflow-y-auto shadow-inner">
+                            {selectedCitation.content}
                           </div>
                         </div>
                       </div>
-                      <button 
-                        onClick={() => handleDeleteDocument(doc.id)}
-                        className="p-2 text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors border border-transparent hover:border-rose-500/20"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            )}
+
+            {/* View: Knowledge Hub (Documents) */}
+            {activeView === 'documents' && (
+              <motion.div 
+                key="documents-view"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }}
+                className="p-8 h-full overflow-y-auto space-y-8 scrollbar-thin"
+              >
+                {/* File Dropzone */}
+                <div 
+                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files[0]) handleUploadFile(e.dataTransfer.files[0]); }}
+                  className={`p-10 border-2 border-dashed rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 ${
+                    isDragging 
+                      ? 'border-purple-500 bg-purple-500/5' 
+                      : 'border-white/5 bg-[#0b0e1b]/40 hover:border-white/10 hover:bg-[#0b0e1b]/60'
+                  }`}
+                >
+                  <div className="p-4 bg-gradient-to-br from-purple-500/10 to-indigo-500/10 border border-purple-500/20 rounded-2xl text-purple-400 mb-4 shadow-[0_0_15px_rgba(168,85,247,0.15)]">
+                    <Upload className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-extrabold text-sm text-slate-200">Import Corporate Assets</h3>
+                  <p className="text-[11px] text-slate-500 max-w-sm mt-2 leading-relaxed">
+                    Supports PDF, DOCX, XLSX, PPTX, CSV, PNG. Uploaded files are chunked semantically and indexed in Qdrant collections.
+                  </p>
+                  
+                  <label className="mt-5 px-5 py-2.5 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 rounded-xl text-xs font-bold border border-purple-400/20 cursor-pointer text-white shadow-lg hover:scale-[1.02] transition-all duration-300">
+                    Browse Local File
+                    <input 
+                      type="file" 
+                      className="hidden" 
+                      onChange={(e) => { if (e.target.files?.[0]) handleUploadFile(e.target.files[0]); }} 
+                    />
+                  </label>
+
+                  {uploadProgress !== null && (
+                    <div className="w-64 mt-6 space-y-2">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="text-slate-400 font-bold uppercase tracking-wider">Vector indexing...</span>
+                        <span className="text-purple-400 font-extrabold">{uploadProgress}%</span>
+                      </div>
+                      <div className="w-full bg-black/40 rounded-full h-1.5 overflow-hidden border border-white/5">
+                        <div className="bg-gradient-to-r from-purple-500 to-indigo-500 h-1.5 transition-all duration-300" style={{ width: `${uploadProgress}%` }} />
+                      </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-            </div>
-          )}
-
-          {}
-          {activeView === 'admin' && (
-            <div className="p-8 h-full overflow-y-auto space-y-8">
-              
-              {}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <div className="p-6 glass-card rounded-2xl space-y-3 relative overflow-hidden">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Estimated Cost</span>
-                    <Coins className="w-5 h-5 text-amber-500" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-100">$0.184</h3>
-                    <span className="text-xs text-slate-500 mt-1 block">Accumulated API costs</span>
-                  </div>
+                  )}
                 </div>
 
-                <div className="p-6 glass-card rounded-2xl space-y-3 relative overflow-hidden">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Storage</span>
-                    <Database className="w-5 h-5 text-purple-500" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-100">7.11 MB</h3>
-                    <span className="text-xs text-slate-500 mt-1 block">4 files ingested</span>
+                {/* Documents List */}
+                <div className="space-y-4">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Indexed Files</span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {documents.map(doc => (
+                      <div key={doc.id} className="p-5 bg-[#0f1324]/50 border border-white/5 rounded-2xl flex items-center justify-between shadow-lg relative group overflow-hidden">
+                        <div className="absolute inset-0 bg-gradient-to-r from-purple-500/2 to-indigo-500/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div className="flex items-center space-x-4 min-w-0 z-10">
+                          <div className="p-3 bg-white/5 border border-white/5 rounded-xl text-purple-300 shrink-0">
+                            <FileText className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <h4 className="text-xs font-bold truncate text-slate-200">{doc.title}</h4>
+                            <div className="flex items-center space-x-2 text-[10px] text-slate-500 mt-1">
+                              <span>{(doc.file_size / (1024 * 1024)).toFixed(2)} MB</span>
+                              <span>•</span>
+                              <span className={`capitalize font-bold flex items-center space-x-1.5 ${doc.status === 'completed' ? 'text-emerald-400' : 'text-amber-500 animate-pulse'}`}>
+                                {doc.status === 'completed' ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                                <span>{doc.status}</span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <button 
+                          onClick={() => setDocuments(documents.filter(d => d.id !== doc.id))}
+                          className="p-2 text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 rounded-xl transition-all duration-300 border border-transparent hover:border-rose-500/10 z-10"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
+              </motion.div>
+            )}
 
-                <div className="p-6 glass-card rounded-2xl space-y-3 relative overflow-hidden">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Latency</span>
-                    <Clock className="w-5 h-5 text-emerald-500" />
+            {/* View: Admin */}
+            {activeView === 'admin' && (
+              <motion.div 
+                key="admin-view"
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }}
+                className="p-8 h-full overflow-y-auto space-y-8 scrollbar-thin"
+              >
+                {/* Stats Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  
+                  <div className="p-6 bg-[#0f1324]/50 border border-white/5 rounded-2xl space-y-3 shadow-lg relative overflow-hidden">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Accumulated API Cost</span>
+                      <Coins className="w-4 h-4 text-amber-500" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-extrabold text-white tracking-wide">$0.184</h3>
+                      <span className="text-[10px] text-slate-500 mt-1 block">Usage charges updated live</span>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-100">960ms</h3>
-                    <span className="text-xs text-slate-500 mt-1 block">Reasoning execution speed</span>
+
+                  <div className="p-6 bg-[#0f1324]/50 border border-white/5 rounded-2xl space-y-3 shadow-lg relative overflow-hidden">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Vector Indexes</span>
+                      <Database className="w-4 h-4 text-purple-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-extrabold text-white tracking-wide">7.11 MB</h3>
+                      <span className="text-[10px] text-slate-500 mt-1 block">4 files chunked & embedded</span>
+                    </div>
                   </div>
+
+                  <div className="p-6 bg-[#0f1324]/50 border border-white/5 rounded-2xl space-y-3 shadow-lg relative overflow-hidden">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">System Latency</span>
+                      <Clock className="w-4 h-4 text-emerald-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-extrabold text-white tracking-wide">960ms</h3>
+                      <span className="text-[10px] text-slate-500 mt-1 block">Average agent execution time</span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-[#0f1324]/50 border border-white/5 rounded-2xl space-y-3 shadow-lg relative overflow-hidden">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Total Queries</span>
+                      <Cpu className="w-4 h-4 text-blue-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-extrabold text-white tracking-wide">3</h3>
+                      <span className="text-[10px] text-slate-500 mt-1 block">Queries executed locally</span>
+                    </div>
+                  </div>
+
                 </div>
 
-                <div className="p-6 glass-card rounded-2xl space-y-3 relative overflow-hidden">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Queries Count</span>
-                    <Cpu className="w-5 h-5 text-blue-500" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-100">3</h3>
-                    <span className="text-xs text-slate-500 mt-1 block">Queries executed</span>
-                  </div>
-                </div>
-
-              </div>
-
-              {}
-              <div className="space-y-4">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Security Audit Trails</span>
-                <div className="glass-panel border border-slate-800 rounded-2xl overflow-hidden">
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead>
-                        <tr className="border-b border-slate-800 bg-slate-900/30 text-slate-400 font-semibold">
-                          <th className="p-4">Action</th>
-                          <th className="p-4">Resource</th>
-                          <th className="p-4">Details</th>
-                          <th className="p-4">User</th>
-                          <th className="p-4">Timestamp</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {auditLogs.map((log, idx) => (
-                          <tr key={idx} className="border-b border-slate-800/60 hover:bg-slate-800/10 text-slate-300">
-                            <td className="p-4 font-bold text-purple-400">{log.action}</td>
-                            <td className="p-4 font-mono text-slate-400">{log.resource}</td>
-                            <td className="p-4 max-w-sm truncate">{log.details}</td>
-                            <td className="p-4">{log.user_name}</td>
-                            <td className="p-4 text-slate-500">{new Date(log.created_at).toLocaleString()}</td>
+                {/* Audit Logs Table */}
+                <div className="space-y-4">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest block">Security Activity Log</span>
+                  <div className="bg-[#0f1324]/40 border border-white/5 rounded-2xl overflow-hidden shadow-xl">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-[11px] font-medium">
+                        <thead>
+                          <tr className="border-b border-white/5 bg-slate-900/30 text-slate-400 font-bold uppercase tracking-wider">
+                            <th className="p-4">Action</th>
+                            <th className="p-4">Resource</th>
+                            <th className="p-4">Details</th>
+                            <th className="p-4">User</th>
+                            <th className="p-4">Timestamp</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {auditLogs.map((log, idx) => (
+                            <tr key={idx} className="border-b border-white/5 hover:bg-white/2 text-slate-300 transition-colors">
+                              <td className="p-4 font-bold text-purple-400">{log.action}</td>
+                              <td className="p-4 font-mono text-slate-400">{log.resource}</td>
+                              <td className="p-4 max-w-sm truncate text-slate-400">{log.details}</td>
+                              <td className="p-4">{log.user_name}</td>
+                              <td className="p-4 text-slate-500">{new Date(log.created_at).toLocaleString()}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
+            )}
 
-            </div>
-          )}
-
+          </AnimatePresence>
         </main>
       </div>
     </div>
   );
-}
-
-function roundMb(bytes: number) {
-  return (bytes / (1024 * 1024)).toFixed(2);
 }
